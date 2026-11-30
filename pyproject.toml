@@ -1,9 +1,9 @@
 [project]
 name = "issue418"
 version = "0.1.0"
-description = "issue418"
+description = "issue418 project"
 readme = "README.md"
-requires-python = "~=3.14.0"
+requires-python = "~=3.13.0"
 dependencies = [
     "pelican[markdown]==4.12.0",
 ]
