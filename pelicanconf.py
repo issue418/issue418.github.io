@@ -12,7 +12,6 @@ THEME = "themes/simple-dark"
 
 MENUITEMS = [
     ("Главная", "/"),
-    ("Теги", "/tags.html"),
     ("Категории", "/categories.html"),
 ]
 

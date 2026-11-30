@@ -1,0 +1,40 @@
+<nav>
+
+    <div class="sidebar-heading">
+        issue418
+    </div>
+
+    <ul class="menu">
+
+        {% for title, link in MENUITEMS %}
+        {% if title != "Категории" %}
+        <li>
+            <a href="{{ SITEURL }}{{ link }}">
+                {{ title }}
+            </a>
+        </li>
+        {% endif %}
+        {% endfor %}
+
+        <li>
+            <a href="{{ SITEURL }}/categories.html">
+                Категории
+            </a>
+
+            <ul class="submenu">
+                {% for category, articles_list in categories %}
+                <li>
+                    <a href="{{ SITEURL }}/{{ category.url }}">
+                        {{ category.name }}
+                        <span class="count">
+                                ({{ articles_list|length }})
+                            </span>
+                    </a>
+                </li>
+                {% endfor %}
+            </ul>
+        </li>
+
+    </ul>
+
+</nav>
