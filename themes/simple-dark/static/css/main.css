@@ -36,7 +36,7 @@ body {
     grid-template-columns: 220px minmax(0, 750px);
     gap: 50px;
 
-    max-width: 1000px;
+    max-width: 1080px;
     margin: 0 auto;
     padding: 50px 30px;
     align-items: start;
@@ -95,12 +95,32 @@ body {
     color: var(--heading);
 }
 
+/* Logo */
+.sidebar-heading a {
+    display: inline-block;
+    padding: 4px 10px;
+    border: 1px solid var(--border);
+    color: var(--heading);
+    text-decoration: none;
+    letter-spacing: 0;
+    transition: letter-spacing 0.25s ease,
+                color 0.25s ease,
+                border-color 0.25s ease;
+}
+
+.sidebar-heading a:hover {
+    letter-spacing: 0.05em;
+    color: #ffffff;
+    border-color: var(--heading);
+}
+
 /* Main content */
 
 .main-content {
     margin-top: 0;
     padding-top: 0;
 }
+
 
 /* Typography */
 
@@ -116,7 +136,7 @@ h1 {
 
 h2 {
     font-size: 20px;
-    border-bottom: 1px solid var(--border);
+    /*border-bottom: 1px solid var(--border);*/
     padding-bottom: 8px;
 }
 
@@ -205,7 +225,7 @@ img {
         position: static;
     }
 
-    .sidebar li {
+    .sidebar .menu > li {
         display: inline-block;
         margin-right: 12px;
     }
@@ -246,7 +266,7 @@ img {
 }
 
 .submenu a::before {
-    /*content: "├─ ";*/
+    content: "├─ ";
     color: #555;
 }
 
@@ -261,3 +281,25 @@ img {
     font-size: 11px;
 }
 
+.article-meta {
+    font-size: 0.8rem; /* мельче основного текста */
+    line-height: 1.35;
+    color: var(--muted);
+    margin-top: 1.5em;
+    padding-top: 0.8em;
+    border-top: 1px solid var(--border);
+}
+
+.article-meta p,
+.article-meta address {
+    margin: 0 0 0.25em 0; /* вместо дефолтных отступов браузера */
+}
+
+.article-meta address {
+    font-style: normal; /* курсив по умолчанию у <address> часто мешает */
+}
+
+.article-meta a {
+    color: inherit;
+    text-decoration: underline;
+}

@@ -11,7 +11,6 @@ DEFAULT_LANG = 'en'
 THEME = "themes/simple-dark"
 
 MENUITEMS = [
-    ("Главная", "/"),
     ("Категории", "/categories.html"),
 ]
 
