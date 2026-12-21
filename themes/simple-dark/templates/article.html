@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block html_lang %}{{ article.lang }}{% endblock %}
+
+{% block title %}{{ SITENAME|striptags }} - {{ article.title|striptags  }}{% endblock %}
+
+{% block head %}
+{{ super() }}
+
+{% import 'translations.html' as translations with context %}
+    {% if translations.entry_hreflang(article) %}
+        {{ translations.entry_hreflang(article) }}
+    {% endif %}
+
+    {% if article.description %}
+    <meta name="description" content="{{article.description}}"/>
+    {% endif %}
+
+{% endblock %}
+
+{% block content %}
+<article>
+    <header>
+        <h2>
+            <a href="{{ SITEURL }}/{{ article.url }}" rel="bookmark"
+               title="Permalink to {{ article.title|striptags }}">{{ article.title }}</a></h2>
+        {% import 'translations.html' as translations with context %}
+        {{ translations.translations_for(article) }}
+    </header>
+    {{ article.content }}
+
+    <footer class="article-meta">
+        {% if article.category %}
+        <p>Category: <a href="{{ SITEURL }}/{{ article.category.url }}">{{ article.category }}</a></p>
+        {% endif %}
+    </footer>
+    <section class="comments" id="comments">
+        <h2>Comments</h2>
+        <script src="https://giscus.app/client.js"
+                data-repo="{{ GISCUS_REPO }}"
+                data-repo-id="{{ GISCUS_REPO_ID }}"
+                data-category="{{ GISCUS_CATEGORY }}"
+                data-category-id="{{ GISCUS_CATEGORY_ID }}"
+                data-mapping="pathname"
+                data-strict="0"
+                data-reactions-enabled="1"
+                data-emit-metadata="0"
+                data-input-position="bottom"
+                data-theme="preferred_color_scheme"
+                data-lang="ru"
+                crossorigin="anonymous"
+                async>
+        </script>
+    </section>
+</article>
+{% endblock %}
