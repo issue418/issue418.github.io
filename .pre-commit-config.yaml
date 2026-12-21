@@ -12,6 +12,6 @@ repos:
     hooks:
       - id: zizmor
   - repo: https://github.com/facelessuser/pyspelling
-    rev: 2.12.1
+    rev: 2.14.1
     hooks:
       - id: pyspelling
